@@ -1,0 +1,20 @@
+﻿version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: botsaas
+      POSTGRES_PASSWORD: securepass123
+      POSTGRES_DB: bot_saas
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://botsaas:securepass123@db:5432/bot_saas
